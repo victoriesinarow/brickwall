@@ -114,7 +114,7 @@ const brickGeo = new THREE.BoxGeometry(BW, BH, BD);
 // ─────────────────────────────────────────────
 // PROCEDURAL CANVAS TEXTURES & MATERIALS
 // ─────────────────────────────────────────────
-const MAT_TYPES = ['brick','wood','metal','glass','concrete','asphalt','plastic'];
+const MAT_TYPES = ['brick','wood','metal','glass','concrete','asphalt','plastic','photo'];
 
 function makeCanvasTex(type, seed) {
   const S = 256;
@@ -233,16 +233,29 @@ const MAT_PROPS = {
   glass:    { roughness: .45, metalness: .04, transparent: true, opacity: 0.90 },
   asphalt:  { roughness: .99, metalness: 0   },
   plastic:  { roughness: .72, metalness: 0   },
+  photo:    { roughness: .85, metalness: 0   },
 };
 
 // Pre-generate a pool of 12 materials per type
 const POOL_SIZE = 12;
 const MAT_POOL = {};
-MAT_TYPES.forEach((type, ti) => {
+MAT_TYPES.filter(t => t !== 'photo').forEach((type, ti) => {
   MAT_POOL[type] = Array.from({ length: POOL_SIZE }, (_, i) => {
     const tex = makeCanvasTex(type, ti * 1000 + i * 137 + 1);
     return new THREE.MeshStandardMaterial({ ...MAT_PROPS[type], map: tex });
   });
+});
+
+// Photo material pool — one material per image file
+const PHOTO_FILES = [
+  'IMG_1448.jpeg','IMG_1449.jpeg','IMG_1450.PNG','IMG_1451.PNG',
+  'IMG_7238.jpeg','IMG_7242.JPG','IMG_7245.JPG'
+];
+const _photoLoader = new THREE.TextureLoader();
+MAT_POOL['photo'] = PHOTO_FILES.map(file => {
+  const tex = _photoLoader.load(`/images/${file}`);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.MeshStandardMaterial({ ...MAT_PROPS['photo'], map: tex });
 });
 
 // ─────────────────────────────────────────────
