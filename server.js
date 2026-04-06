@@ -23,9 +23,13 @@ app.get('/video/giant', (req, res) => {
   res.sendFile(path.resolve('C:/Users/mcull/Downloads/Giant.mov'));
 });
 
-// Grid dimensions must match client
-const COLS     = 10;
-const ROWS_MAX = 30;
+// Grid from SVG — neighbor map precomputed from pixel overlap
+const gridData    = require('./grid-data.json');
+const NEIGHBOR_MAP = gridData.neighbors;
+const validBricks  = new Set();
+gridData.rows.forEach((row, r) => {
+  row.bricks.forEach((_, c) => validBricks.add(`${c}_${r}`));
+});
 
 // brickId -> { fallen: bool, timer: Timeout | null }
 const brickState = {};
@@ -42,23 +46,8 @@ function getSnapshot() {
   return snap;
 }
 
-// Returns the 6 surrounding brick IDs for a staggered-row brick wall.
-// Odd rows are offset right by half a brick step.
-function getNeighborIds(col, row) {
-  const candidates = [
-    [col - 1, row],
-    [col + 1, row],
-  ];
-  if (row % 2 === 0) {
-    candidates.push([col - 1, row + 1], [col, row + 1]);
-    candidates.push([col - 1, row - 1], [col, row - 1]);
-  } else {
-    candidates.push([col, row + 1], [col + 1, row + 1]);
-    candidates.push([col, row - 1], [col + 1, row - 1]);
-  }
-  return candidates
-    .filter(([c, r]) => c >= 0 && c < COLS && r >= 0 && r < ROWS_MAX)
-    .map(([c, r]) => `${c}_${r}`);
+function getNeighborIds(brickId) {
+  return NEIGHBOR_MAP[brickId] || [];
 }
 
 // Recompute the full perimeter: every unfallen brick adjacent to any fallen brick.
@@ -66,8 +55,7 @@ function recomputePerimeter() {
   lockedBricks.clear();
   for (const [id, state] of Object.entries(brickState)) {
     if (!state.fallen) continue;
-    const [col, row] = id.split('_').map(Number);
-    for (const nId of getNeighborIds(col, row)) {
+    for (const nId of getNeighborIds(id)) {
       if (!brickState[nId]?.fallen) {
         lockedBricks.add(nId);
       }
@@ -85,13 +73,12 @@ io.on('connection', (socket) => {
 
   socket.on('brick-click', ({ brickId, material } = {}) => {
     if (typeof brickId !== 'string') return;
+    if (!validBricks.has(brickId)) return;
     if (brickState[brickId]?.fallen) return;
     if (lockedBricks.has(brickId)) return;  // perimeter-locked
 
-    const [col, row] = brickId.split('_').map(Number);
-
     // Collect available (non-fallen, non-locked) neighbours
-    const available = getNeighborIds(col, row).filter(id =>
+    const available = getNeighborIds(brickId).filter(id =>
       !brickState[id]?.fallen && !lockedBricks.has(id)
     );
 

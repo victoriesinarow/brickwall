@@ -65,24 +65,25 @@ rim.position.set(-3, -2, 4);
 scene.add(rim);
 
 // ─────────────────────────────────────────────
-// WALL CONFIGURATION
+// SVG-DERIVED BRICK GRID  (VECTORalignmetbricks.svg)
+// Format per row: [yTop, yBot, [[left, right], ...]]
 // ─────────────────────────────────────────────
-const BW     = 0.82;
-const BH     = 0.28;
-const BD     = 0.24;
-const GX     = 0.038;
-const GY     = 0.038;
-const STEP_X = BW + GX;
-const STEP_Y = BH + GY;
+const GRID = [[1.5,60.7,[[0,135.7],[135.7,304.7],[304.7,383.7],[383.7,557],[557,725.4],[725.4,800.2],[800.2,970.3],[970.3,1133.2],[1133.2,1210.5],[1210.5,1384.2],[1384.2,1555.6],[1555.6,1638.4],[1638.4,1816],[1816,1920]]],[60.7,120.3,[[0,96],[96,176.5],[176.5,345],[345,519],[519,596.6],[596.6,762.5],[762.5,932.7],[932.7,1008.5],[1008.5,1174.1],[1174.1,1350.1],[1350.1,1423.7],[1423.7,1555.6],[1555.6,1598.5],[1598.5,1775.4],[1775.4,1856.2],[1856.2,1920]]],[120.3,178.7,[[0,136.5],[136.5,305.6],[305.6,385],[385,558.6],[558.6,726.6],[726.6,801.7],[801.7,971.8],[971.8,1135],[1135,1213],[1213,1386],[1386,1559.6],[1559.6,1640.8],[1640.8,1818.8],[1818.8,1920]]],[178.7,238.1,[[0,96.6],[96.6,176.7],[176.7,346.3],[346.3,519.9],[519.9,598.1],[598.1,763.9],[763.9,933.7],[933.7,1010.3],[1010.3,1175.4],[1175.4,1351.7],[1351.7,1425.8],[1425.8,1600.4],[1600.4,1777.4],[1777.4,1859],[1859,1920]]],[238.1,297.6,[[0,137.3],[137.3,306.4],[306.4,385.3],[385.3,559.9],[559.9,727.7],[727.7,802.8],[802.8,973.5],[973.5,1136],[1136,1214.4],[1214.4,1387.6],[1387.6,1561],[1561,1642.9],[1642.9,1821],[1821,1920]]],[297.6,357.1,[[0,97.2],[97.2,177.1],[177.1,347.2],[347.2,521.1],[521.1,599.5],[599.5,765.3],[765.3,935.1],[935.1,1011],[1011,1176.9],[1176.9,1353.3],[1353.3,1427.9],[1427.9,1602.8],[1602.8,1779.5],[1779.5,1861.4],[1861.4,1920]]],[357.1,416.2,[[0,138],[138,307.7],[307.7,386.7],[386.7,561.2],[561.2,729.6],[729.6,804.4],[804.4,975.1],[975.1,1138.2],[1138.2,1216.2],[1216.2,1390.2],[1390.2,1563.3],[1563.3,1645.1],[1645.1,1823.7],[1823.7,1920]]],[416.2,475.1,[[0,97.6],[97.6,178],[178,347.9],[347.9,522.2],[522.2,600.7],[600.7,766.7],[766.7,936.5],[936.5,1013.5],[1013.5,1178.6],[1178.6,1355.1],[1355.1,1429.9],[1429.9,1605.2],[1605.2,1781.5],[1781.5,1863.7],[1863.7,1920]]],[475.1,534.1,[[0,138.8],[138.8,308.6],[308.6,387.4],[387.4,562],[562,731],[731,805.8],[805.8,976.6],[976.6,1139.9],[1139.9,1218.4],[1218.4,1391.6],[1391.6,1564.7],[1564.7,1648.5],[1648.5,1826.3],[1826.3,1920]]],[534.1,593.3,[[0,98.9],[98.9,178.9],[178.9,349.3],[349.3,523.5],[523.5,602.2],[602.2,768.3],[768.3,938.1],[938.1,1014.6],[1014.6,1179.7],[1179.7,1356.4],[1356.4,1431.8],[1431.8,1606.9],[1606.9,1783.7],[1783.7,1866.5],[1866.5,1920]]],[593.3,653.5,[[0,140],[140,309.4],[309.4,388.5],[388.5,563.1],[563.1,732.4],[732.4,807.4],[807.4,977.9],[977.9,1141.5],[1141.5,1219.8],[1219.8,1393.4],[1393.4,1566.8],[1566.8,1649.1],[1649.1,1828.6],[1828.6,1920]]],[653.5,713.8,[[0,100.1],[100.1,180],[180,350.3],[350.3,524.6],[524.6,603.6],[603.6,769.7],[769.7,939.4],[939.4,1016.5],[1016.5,1181.5],[1181.5,1358.6],[1358.6,1434.7],[1434.7,1609.5],[1609.5,1785.8],[1785.8,1869.1],[1869.1,1920]]],[713.8,773.5,[[0,140.2],[140.2,310.7],[310.7,389.5],[389.5,564.5],[564.5,733.8],[733.8,808.5],[808.5,979.9],[979.9,1143.3],[1143.3,1221.8],[1221.8,1396.3],[1396.3,1569.3],[1569.3,1651.4],[1651.4,1831],[1831,1920]]],[773.5,833.8,[[0,100.2],[100.2,180.2],[180.2,351.1],[351.1,525.8],[525.8,605.1],[605.1,771.3],[771.3,940.9],[940.9,1017.7],[1017.7,1182.8],[1182.8,1360.1],[1360.1,1436.1],[1436.1,1611.8],[1611.8,1788.3],[1788.3,1871.5],[1871.5,1920]]],[833.8,893.6,[[0,141],[141,311.7],[311.7,390.7],[390.7,565.9],[565.9,735],[735,809.8],[809.8,981.5],[981.5,1145.2],[1145.2,1223.4],[1223.4,1397.4],[1397.4,1570.9],[1570.9,1653.2],[1653.2,1833.6],[1833.6,1920]]],[893.6,953.6,[[0,101.2],[101.2,181],[181,351.7],[351.7,526.7],[526.7,605.8],[605.8,772.5],[772.5,942.5],[942.5,1019],[1019,1184.8],[1184.8,1361.9],[1361.9,1438.3],[1438.3,1614.1],[1614.1,1789.8],[1789.8,1874.5],[1874.5,1920]]],[953.6,1013.9,[[0,141.9],[141.9,312.9],[312.9,391.5],[391.5,567.2],[567.2,736.6],[736.6,811.5],[811.5,982.7],[982.7,1146.7],[1146.7,1225.3],[1225.3,1399.1],[1399.1,1573.4],[1573.4,1655.5],[1655.5,1836.2],[1836.2,1920]]],[1013.9,1073.9,[[0,101.9],[101.9,181.5],[181.5,352.8],[352.8,527.9],[527.9,607.4],[607.4,774],[774,943.8],[943.8,1021.1],[1021.1,1186.5],[1186.5,1363.4],[1363.4,1440.3],[1440.3,1616.4],[1616.4,1792.1],[1792.1,1876.6],[1876.6,1920]]]];
 
-// Compute rows and cols needed to fill a square area (height × height)
-const _visH   = 2 * Math.tan(THREE.MathUtils.degToRad(55) / 2) * 7;
-const ROWS    = Math.ceil(_visH / STEP_Y) + 1; // +1 for margin
-const COLS    = Math.ceil(_visH / STEP_X) + 1; // square: use height for width too
+const BD    = 0.24;
+const CAM_Z = 7;
+const FOV   = 55;
+const _fovRad = THREE.MathUtils.degToRad(FOV);
+const _visH   = 2 * CAM_Z * Math.tan(_fovRad / 2);
+const _visW   = _visH * (W / H);
 
-// Drop camera to the bottom row's Y, angle it up to wall centre
-const bottom_y = (0.5 - ROWS / 2) * STEP_Y;
-camera.position.y = bottom_y + 6 * STEP_Y;
+// Convert pixel (1920×1080) → world at z = 0
+function px2world(px, py) {
+  return [(px / W - 0.5) * _visW, (0.5 - py / H) * _visH];
+}
+
+// Camera centred, looking straight at origin
+camera.position.set(0, 0, CAM_Z);
 camera.lookAt(0, 0, 0);
 
 
@@ -109,7 +110,7 @@ scene.background = videoTex;
 // ─────────────────────────────────────────────
 // LAYER 3 (front): shared brick geometry & materials
 // ─────────────────────────────────────────────
-const brickGeo = new THREE.BoxGeometry(BW, BH, BD);
+const brickGeo = new THREE.BoxGeometry(1, 1, BD);
 
 // ─────────────────────────────────────────────
 // PROCEDURAL CANVAS TEXTURES & MATERIALS
@@ -259,31 +260,55 @@ MAT_POOL['photo'] = PHOTO_FILES.map(file => {
 });
 
 // ─────────────────────────────────────────────
+// WHITE-ZONE MASK  (interactive bricks vs dark frame)
+// Even rows: cols 1–7, Odd rows: cols 1–8
+// ─────────────────────────────────────────────
+function isWhite(col, row) {
+  if (col === 0) return false;
+  return row % 2 === 0 ? col <= 7 : col <= 8;
+}
+
+const darkMat = new THREE.MeshBasicMaterial({ color: 0x111111 });
+
+// ─────────────────────────────────────────────
 // BUILD BRICK GRID
 // ─────────────────────────────────────────────
 const brickGroup  = new THREE.Group();
 scene.add(brickGroup);
 
 const bricks      = {};
-const brickMeshes = [];
+const brickMeshes = [];              // only white bricks — raycaster targets
 
-for (let row = 0; row < ROWS; row++) {
-  for (let col = 0; col < COLS; col++) {
+for (let row = 0; row < GRID.length; row++) {
+  const [yTop, yBot, cells] = GRID[row];
+  const yCenterPx = (yTop + yBot) / 2;
+  const cellHPx   = yBot - yTop;
+  const worldH    = (cellHPx / H) * _visH;
+
+  for (let col = 0; col < cells.length; col++) {
+    const [l, r] = cells[col];
+    const xCenterPx = (l + r) / 2;
+    const cellWPx   = r - l;
+    const worldW    = (cellWPx / W) * _visW;
+
+    const [wx, wy] = px2world(xCenterPx, yCenterPx);
     const id = `${col}_${row}`;
+    const white = isWhite(col, row);
 
-    const hexOff = (row % 2) * (STEP_X / 2);
-    const x = (col - COLS / 2 + 0.5) * STEP_X + hexOff;
-    const y = (row - ROWS / 2 + 0.5) * STEP_Y;
-
-    const _mt   = MAT_TYPES[Math.floor(Math.random() * MAT_TYPES.length)];
-    const _pool = MAT_POOL[_mt];
-    const mesh  = new THREE.Mesh(brickGeo, _pool[Math.floor(Math.random() * _pool.length)]);
-    mesh.position.set(x, y, 0);
+    const _mt   = white ? MAT_TYPES[Math.floor(Math.random() * MAT_TYPES.length)] : 'dark';
+    const _pool = white ? MAT_POOL[_mt] : null;
+    const mat   = white ? _pool[Math.floor(Math.random() * _pool.length)] : darkMat;
+    const mesh  = new THREE.Mesh(brickGeo, mat);
+    mesh.scale.set(worldW, worldH, 1);
+    mesh.position.set(wx, wy, 0);
     mesh.userData.brickId = id;
     brickGroup.add(mesh);
 
-    bricks[id] = { id, mesh, x, y, fallen: false, animating: false, matType: _mt };
-    brickMeshes.push(mesh);
+    bricks[id] = { id, mesh, baseX: wx, baseY: wy, x: wx, y: wy,
+                   baseScaleX: worldW, baseScaleY: worldH,
+                   dark: !white,
+                   fallen: false, animating: false, matType: _mt };
+    if (white) brickMeshes.push(mesh);
   }
 }
 
@@ -355,7 +380,7 @@ function returnBrick(brick) {
 // ─────────────────────────────────────────────
 socket.on('init-state', (state) => {
   for (const [id, data] of Object.entries(state)) {
-    if (data.fallen && bricks[id]) {
+    if (data.fallen && bricks[id] && !bricks[id].dark) {
       bricks[id].fallen       = true;
       bricks[id].mesh.visible = false;
     }
@@ -365,7 +390,7 @@ socket.on('init-state', (state) => {
 socket.on('group-fall', ({ brickIds }) => {
   brickIds.forEach((id, i) => {
     const b = bricks[id];
-    if (b) setTimeout(() => fallBrick(b), i === 0 ? 0 : Math.random() * 260);
+    if (b && !b.dark) setTimeout(() => fallBrick(b), i === 0 ? 0 : Math.random() * 260);
   });
 });
 
@@ -374,7 +399,7 @@ socket.on('group-return', ({ brickIds }) => {
   const pool = MAT_POOL[newType];
   brickIds.forEach(id => {
     const b = bricks[id];
-    if (!b) return;
+    if (!b || b.dark) return;
     b.mesh.material = pool[Math.floor(Math.random() * pool.length)];
     b.matType = newType;
     returnBrick(b);
@@ -404,7 +429,7 @@ function onInteract(clientX, clientY) {
     const id    = hit.object.userData.brickId;
     const brick = bricks[id];
     console.log('[hit]', id, { fallen: brick?.fallen, animating: brick?.animating });
-    if (brick && !brick.fallen && !brick.animating && !lockedBricks.has(id)) {
+    if (brick && !brick.dark && !brick.fallen && !brick.animating && !lockedBricks.has(id)) {
       socket.emit('brick-click', { brickId: id, material: brick.matType });
       console.log('[emit] brick-click', id, brick.matType);
     }
@@ -522,20 +547,17 @@ dbBri.addEventListener('input', () => {
 
 // ── Reposition all bricks using current scale + gap
 let currentScale = 1.0;
-let currentGap   = GX; // world-unit gap between bricks
+let currentGap   = 0; // expansion factor (0 = SVG-exact)
 
 function repositionBricks() {
-  const s        = currentScale;
-  const newStepX = BW * s + currentGap;
-  const newStepY = BH * s + currentGap;
+  const s  = currentScale;
+  const gf = 1 + currentGap;              // gap → uniform expand from centre
   for (const brick of Object.values(bricks)) {
-    const [col, row] = brick.id.split('_').map(Number);
-    const hexOff = (row % 2) * (newStepX / 2);
-    const newX   = (col - COLS / 2 + 0.5) * newStepX + hexOff;
-    const newY   = (row - ROWS / 2 + 0.5) * newStepY;
+    brick.mesh.scale.set(brick.baseScaleX * s, brick.baseScaleY * s, 1);
+    const newX = brick.baseX * gf;
+    const newY = brick.baseY * gf;
     brick.x = newX;
     brick.y = newY;
-    brick.mesh.scale.set(s, s, 1);
     if (!brick.fallen && !brick.animating) {
       gsap.to(brick.mesh.position, { x: newX, y: newY, duration: 0.35, ease: 'power2.out' });
     } else {
@@ -615,13 +637,17 @@ function buildScaleColumn() {
   const spacing = _visH / N_SCALE_STEPS;
   const pool    = MAT_POOL[scalePreviewMat];
 
+  // Typical brick world dimensions (avg from SVG grid)
+  const typW = (_visW / W) * 170;   // ~170px wide
+  const typH = (_visH / H) * 59;    // ~59px tall
+
   for (let i = 0; i < N_SCALE_STEPS; i++) {
     const t     = i / (N_SCALE_STEPS - 1);                    // 0 = top, 1 = bottom
     const scale = SCALE_COL_MAX - t * (SCALE_COL_MAX - SCALE_COL_MIN);
     const y     = (_visH / 2) - (i + 0.5) * spacing;
 
     const mesh = new THREE.Mesh(brickGeo, pool[Math.floor(Math.random() * pool.length)]);
-    mesh.scale.set(scale, scale, 1);
+    mesh.scale.set(typW * scale, typH * scale, 1);
     mesh.position.set(0, y, 0);
     scaleGroup.add(mesh);
     scaleColMeshes.push(mesh);
